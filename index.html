@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Country Grill Cafe — Tonyrefail, South Wales</title>
+  <meta name="description" content="Country Grill Cafe in Tonyrefail, South Wales. Freshly cooked breakfasts, burgers, lunches and homemade desserts. Family-friendly local café with generous portions and friendly staff." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            serif:   ['"Playfair Display"', 'serif'],
+            sans:    ['Nunito', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --red:        #C41E3A;
+      --red-dark:   #9E1630;
+      --cream:      #FAF4EC;
+      --cream-lt:   #FFF8F2;
+      --sand:       #EDE3D6;
+      --charcoal:   #1C1510;
+      --warm-dark:  #2A1A10;
+      --amber:      #C8732A;
+      --mid:        #6B4E3D;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* ── Grain overlay ── */
+    .grain {
+      position: relative;
+    }
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* ── Scroll reveal ── */
+    .rv {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.34, 1.15, 0.64, 1),
+                  transform 0.75s cubic-bezier(0.34, 1.15, 0.64, 1);
+    }
+    .rv.in  { opacity: 1; transform: none; }
+    .rv-d1  { transition-delay: 0.10s; }
+    .rv-d2  { transition-delay: 0.20s; }
+    .rv-d3  { transition-delay: 0.30s; }
+    .rv-d4  { transition-delay: 0.42s; }
+    .rv-d5  { transition-delay: 0.54s; }
+
+    /* ── Nav ── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 0 3rem;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    #nav.scrolled {
+      background: var(--charcoal);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.35);
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.75);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link:hover  { color: #fff; }
+    .nav-link:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+    /* ── Buttons ── */
+    .btn-red {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2.25rem;
+      transition: background 0.2s, transform 0.12s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-red:hover       { background: var(--red-dark); }
+    .btn-red:active      { transform: scale(0.97); }
+    .btn-red:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2.25rem;
+      border: 2px solid rgba(255,255,255,0.45);
+      transition: border-color 0.2s, background 0.2s, transform 0.12s;
+      cursor: pointer;
+    }
+    .btn-outline:hover       { border-color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.08); }
+    .btn-outline:active      { transform: scale(0.97); }
+    .btn-outline:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    /* ── Section label ── */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--red);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 2px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* ── Star rating ── */
+    .stars { color: var(--amber); font-size: 1rem; letter-spacing: 0.1em; }
+
+    /* ── Food card hover ── */
+    .food-card {
+      overflow: hidden;
+      cursor: default;
+    }
+    .food-card img {
+      transition: transform 0.55s cubic-bezier(0.34, 1.1, 0.64, 1);
+    }
+    .food-card:hover img { transform: scale(1.06); }
+
+    /* ── Menu category card ── */
+    .menu-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      padding: 2rem 1.75rem;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .menu-card:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(196,30,58,0.5);
+      transform: translateY(-4px);
+    }
+    .menu-card:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+    /* ── Review card ── */
+    .review-card {
+      background: var(--cream-lt);
+      border-left: 4px solid var(--red);
+      padding: 2rem 1.75rem;
+      box-shadow:
+        0 2px 6px rgba(44,26,16,0.06),
+        0 8px 24px rgba(44,26,16,0.09),
+        0 20px 48px rgba(44,26,16,0.05);
+      transition: transform 0.3s cubic-bezier(0.34, 1.15, 0.64, 1), box-shadow 0.3s;
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 4px 12px rgba(44,26,16,0.09),
+        0 16px 40px rgba(44,26,16,0.13),
+        0 32px 64px rgba(44,26,16,0.07);
+    }
+
+    /* ── Hours table ── */
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.625rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9375rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day   { color: rgba(255,255,255,0.65); font-weight: 600; letter-spacing: 0.04em; }
+    .hours-time  { color: #fff; font-weight: 700; }
+
+    /* ── Mobile menu ── */
+    #mobile-nav {
+      position: fixed;
+      inset: 0;
+      background: var(--charcoal);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #mobile-nav.open { transform: none; }
+    .mobile-link {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .mobile-link:hover { color: var(--red); }
+    .mobile-link:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+    /* ── Responsive helpers ── */
+    @media (max-width: 900px) {
+      #gallery-grid       { display: flex !important; flex-direction: column !important; }
+      #gallery-grid > *   { min-height: 280px !important;
+                             grid-column: unset !important; grid-row: unset !important; }
+      #about-grid         { grid-template-columns: 1fr !important; }
+      #about-img          { min-height: 360px !important; }
+      #about-text         { padding: 3rem 2rem !important; }
+      #reviews-grid       { grid-template-columns: 1fr !important; }
+      #menu-grid          { grid-template-columns: 1fr 1fr !important; }
+      #menu-last          { grid-column: span 2 !important; }
+      #location-grid      { grid-template-columns: 1fr !important; }
+      #footer-grid        { grid-template-columns: 1fr !important; }
+    }
+
+    @media (max-width: 768px) {
+      #nav                { padding: 0 1.25rem; }
+      .hero-headline      { font-size: clamp(3rem, 13vw, 5rem) !important; }
+      #hero-content       { padding: 0 1.5rem 5rem !important; }
+      .section-wrap       { padding: 0 1.25rem !important; }
+      #footer-inner       { padding: 0 1.25rem !important; }
+      #cta-btns           { flex-direction: column !important; align-items: center !important; }
+      #cta-btns a         { width: 100% !important; max-width: 280px !important; justify-content: center !important; }
+      .scroll-hint        { display: none !important; }
+    }
+
+    @media (max-width: 480px) {
+      #menu-grid          { grid-template-columns: 1fr !important; }
+      #menu-last          { grid-column: span 1 !important; }
+    }
+
+    /* ── Divider ornament ── */
+    .ornament {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--amber));
+      margin: 0 auto;
+    }
+
+    /* ── Map iframe ── */
+    .map-frame {
+      width: 100%; height: 100%; min-height: 360px;
+      border: 0;
+      filter: sepia(20%) contrast(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════ MOBILE NAV ═══════════ -->
+<div id="mobile-nav" role="dialog" aria-label="Navigation menu">
+  <button id="close-nav" aria-label="Close menu" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;color:#fff;transition:color 0.2s;">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+  <a href="#home"    class="mobile-link" data-close>Home</a>
+  <a href="#gallery" class="mobile-link" data-close>Food</a>
+  <a href="#menu"    class="mobile-link" data-close>Menu</a>
+  <a href="#about"   class="mobile-link" data-close>About</a>
+  <a href="#visit"   class="mobile-link" data-close>Find Us</a>
+</div>
+
+<!-- ═══════════════════════════════════════════ NAV ═══════════════════ -->
+<nav id="nav" aria-label="Main navigation">
+  <a href="#home" aria-label="Country Grill Cafe home">
+    <img src="brand_assets/FB_IMG_1779442531140.jpg"
+         alt="Country Grill Cafe logo"
+         style="height:56px;width:auto;object-fit:contain;border-radius:3px;
+                box-shadow:0 2px 12px rgba(0,0,0,0.5);" />
+  </a>
+
+  <div class="hidden md:flex items-center" style="gap:2.5rem;">
+    <a href="#gallery" class="nav-link">Food</a>
+    <a href="#menu"    class="nav-link">Menu</a>
+    <a href="#about"   class="nav-link">About</a>
+    <a href="#visit"   class="nav-link">Find Us</a>
+    <a href="#visit"   class="btn-red" style="padding:0.65rem 1.5rem;font-size:0.8125rem;">Visit Us</a>
+  </div>
+
+  <button id="open-nav" aria-label="Open menu"
+          style="display:none;background:none;border:none;cursor:pointer;color:#fff;transition:color 0.2s;"
+          class="md:hidden">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <line x1="3" y1="6"  x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════════════ HERO ════════════════════ -->
+<section id="home" class="grain" style="position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;">
+
+  <!-- Background image — milkshake (dramatic bokeh, dark moody) -->
+  <div style="position:absolute;inset:0;z-index:0;">
+    <img src="Food/FB_IMG_1779442556519.jpg"
+         alt="Country Grill Cafe milkshake and breakfast"
+         style="width:100%;height:100%;object-fit:cover;object-position:center 30%;" />
+    <!-- Primary overlay -->
+    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(28,21,16,0.96) 25%, rgba(28,21,16,0.55) 60%, rgba(28,21,16,0.25) 100%);"></div>
+    <!-- Red accent glow -->
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 25% 100%, rgba(196,30,58,0.18) 0%, transparent 55%);"></div>
+    <!-- Amber warm tone -->
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 80% 60%, rgba(200,115,42,0.1) 0%, transparent 50%);"></div>
+  </div>
+
+  <!-- Content -->
+  <div id="hero-content" style="position:relative;z-index:3;width:100%;max-width:1400px;margin:0 auto;padding:0 3rem 7rem;">
+    <!-- Location label -->
+    <div class="rv section-label" style="color:var(--red);margin-bottom:1.25rem;">
+      Tonyrefail, South Wales
+    </div>
+
+    <!-- Headline -->
+    <h1 class="rv rv-d1 hero-headline"
+        style="font-family:'Bebas Neue',sans-serif;
+               font-size:clamp(4rem,8.5vw,8rem);
+               line-height:0.9;
+               letter-spacing:-0.01em;
+               color:#fff;
+               margin:0 0 1.5rem;
+               max-width:900px;">
+      Freshly Cooked<br />
+      <span style="color:var(--red);">Food in the</span><br />
+      Heart of Tonyrefail
+    </h1>
+
+    <!-- Subheading -->
+    <p class="rv rv-d2"
+       style="font-family:'Playfair Display',serif;
+              font-style:italic;
+              font-size:clamp(1.1rem,2vw,1.45rem);
+              color:rgba(255,255,255,0.72);
+              line-height:1.6;
+              margin:0 0 2.5rem;
+              max-width:560px;">
+      Breakfasts, Burgers, Lunches &amp; Homemade Favourites —<br />served with a smile, every single day.
+    </p>
+
+    <!-- CTAs -->
+    <div class="rv rv-d3" style="display:flex;flex-wrap:wrap;gap:1rem;">
+      <a href="#menu"  class="btn-red">View Menu</a>
+      <a href="#visit" class="btn-outline">Visit Us</a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" style="position:absolute;bottom:2.5rem;right:3rem;z-index:3;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+    <div style="width:1px;height:56px;background:linear-gradient(to bottom, transparent, rgba(255,255,255,0.35));"></div>
+    <span style="color:rgba(255,255,255,0.35);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;transform:rotate(90deg);transform-origin:center;margin-top:0.5rem;">Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ TRUST STRIP ══════════════ -->
+<section style="background:var(--charcoal);padding:1.5rem 0;border-top:1px solid rgba(255,255,255,0.06);">
+  <div style="max-width:1400px;margin:0 auto;padding:0 3rem;
+              display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:1.5rem;">
+    <div style="display:flex;align-items:center;gap:0.9rem;">
+      <span style="font-size:1.5rem;">⭐</span>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#fff;letter-spacing:0.06em;line-height:1;">5-Star Rated</div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.45);letter-spacing:0.05em;text-transform:uppercase;">By local customers</div>
+      </div>
+    </div>
+    <div style="width:1px;height:40px;background:rgba(255,255,255,0.1);flex-shrink:0;"></div>
+    <div style="display:flex;align-items:center;gap:0.9rem;">
+      <span style="font-size:1.5rem;">🍳</span>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#fff;letter-spacing:0.06em;line-height:1;">Freshly Cooked Daily</div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.45);letter-spacing:0.05em;text-transform:uppercase;">Every order, made to order</div>
+      </div>
+    </div>
+    <div style="width:1px;height:40px;background:rgba(255,255,255,0.1);flex-shrink:0;"></div>
+    <div style="display:flex;align-items:center;gap:0.9rem;">
+      <span style="font-size:1.5rem;">❤️</span>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#fff;letter-spacing:0.06em;line-height:1;">Family Friendly</div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.45);letter-spacing:0.05em;text-transform:uppercase;">Tonyrefail's local favourite</div>
+      </div>
+    </div>
+    <div style="width:1px;height:40px;background:rgba(255,255,255,0.1);flex-shrink:0;"></div>
+    <div style="display:flex;align-items:center;gap:0.9rem;">
+      <span style="font-size:1.5rem;">💰</span>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#fff;letter-spacing:0.06em;line-height:1;">Great Value</div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.45);letter-spacing:0.05em;text-transform:uppercase;">Generous portions, fair prices</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FOOD GALLERY ════════════ -->
+<section id="gallery" style="background:var(--cream);padding:7rem 0 6rem;">
+  <div class="section-wrap" style="max-width:1400px;margin:0 auto;padding:0 3rem;">
+
+    <div class="rv" style="text-align:center;margin-bottom:4rem;">
+      <div class="section-label" style="justify-content:center;margin-bottom:0.75rem;">From Our Kitchen</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);letter-spacing:0.02em;color:var(--charcoal);margin:0 0 1rem;">
+        Real Food. Real Flavour.
+      </h2>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;color:var(--mid);max-width:480px;margin:0 auto;line-height:1.7;">
+        Everything freshly cooked to order — generous portions, homemade taste.
+      </p>
+    </div>
+
+    <!-- Gallery grid -->
+    <div id="gallery-grid" style="display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto;gap:1.25rem;">
+
+      <!-- Breakfast — large feature (spans 7 cols, 2 rows) -->
+      <div class="food-card rv rv-d1"
+           style="grid-column:1/8;grid-row:1/3;border-radius:4px;aspect-ratio:unset;min-height:520px;position:relative;overflow:hidden;
+                  box-shadow:0 4px 16px rgba(44,26,16,0.12),0 16px 48px rgba(44,26,16,0.18);">
+        <img src="Food/FB_IMG_1779442588781.jpg" alt="Full English breakfast"
+             style="width:100%;height:100%;object-fit:cover;object-position:center;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(28,21,16,0.82) 0%, rgba(28,21,16,0.1) 55%, transparent 100%);"></div>
+        <div style="position:absolute;bottom:1.75rem;left:1.75rem;">
+          <span style="display:inline-block;background:var(--red);color:#fff;font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:0.3rem 0.75rem;margin-bottom:0.6rem;">Breakfast</span>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;letter-spacing:0.04em;margin:0;line-height:1.1;">The Full Country Grill</h3>
+          <p style="color:rgba(255,255,255,0.72);font-size:0.875rem;margin:0.35rem 0 0;font-family:'Nunito',sans-serif;">Our most popular breakfast — generous & freshly cooked</p>
+        </div>
+      </div>
+
+      <!-- Chicken Burger — top right -->
+      <div class="food-card rv rv-d2"
+           style="grid-column:8/13;grid-row:1/2;border-radius:4px;overflow:hidden;min-height:248px;position:relative;
+                  box-shadow:0 4px 16px rgba(44,26,16,0.10),0 12px 32px rgba(44,26,16,0.14);">
+        <img src="Food/FB_IMG_1779442560362.jpg" alt="Crispy chicken burger"
+             style="width:100%;height:100%;object-fit:cover;object-position:center 30%;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(28,21,16,0.78) 0%, transparent 55%);"></div>
+        <div style="position:absolute;bottom:1.25rem;left:1.25rem;">
+          <span style="display:inline-block;background:var(--amber);color:#fff;font-size:0.65rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;padding:0.25rem 0.65rem;margin-bottom:0.45rem;">Burgers</span>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#fff;letter-spacing:0.04em;margin:0;">Crispy Chicken Burger</h3>
+        </div>
+      </div>
+
+      <!-- Cookie Dough — mid right -->
+      <div class="food-card rv rv-d3"
+           style="grid-column:8/13;grid-row:2/3;border-radius:4px;overflow:hidden;min-height:248px;position:relative;
+                  box-shadow:0 4px 16px rgba(44,26,16,0.10),0 12px 32px rgba(44,26,16,0.14);">
+        <img src="Food/FB_IMG_1779442569712.jpg" alt="Cookie dough with ice cream"
+             style="width:100%;height:100%;object-fit:cover;object-position:center 40%;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(28,21,16,0.78) 0%, transparent 55%);"></div>
+        <div style="position:absolute;bottom:1.25rem;left:1.25rem;">
+          <span style="display:inline-block;background:var(--red);color:#fff;font-size:0.65rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;padding:0.25rem 0.65rem;margin-bottom:0.45rem;">Desserts</span>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#fff;letter-spacing:0.04em;margin:0;">Cookie Dough &amp; Ice Cream</h3>
+        </div>
+      </div>
+
+      <!-- Donuts -->
+      <div class="food-card rv rv-d2"
+           style="grid-column:1/7;grid-row:3/4;border-radius:4px;overflow:hidden;min-height:240px;position:relative;
+                  box-shadow:0 4px 16px rgba(44,26,16,0.10),0 12px 32px rgba(44,26,16,0.14);">
+        <img src="Food/FB_IMG_1779442565230.jpg" alt="Loaded donuts"
+             style="width:100%;height:100%;object-fit:cover;object-position:center 60%;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(28,21,16,0.8) 0%, transparent 55%);"></div>
+        <div style="position:absolute;bottom:1.25rem;left:1.25rem;">
+          <span style="display:inline-block;background:var(--amber);color:#fff;font-size:0.65rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;padding:0.25rem 0.65rem;margin-bottom:0.45rem;">Desserts</span>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#fff;letter-spacing:0.04em;margin:0;">Loaded Gourmet Donuts</h3>
+        </div>
+      </div>
+
+      <!-- Milkshake -->
+      <div class="food-card rv rv-d3"
+           style="grid-column:7/13;grid-row:3/4;border-radius:4px;overflow:hidden;min-height:240px;position:relative;
+                  box-shadow:0 4px 16px rgba(44,26,16,0.10),0 12px 32px rgba(44,26,16,0.14);">
+        <img src="Food/FB_IMG_1779442556519.jpg" alt="Strawberry milkshake"
+             style="width:100%;height:100%;object-fit:cover;object-position:center 25%;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(28,21,16,0.78) 0%, transparent 55%);"></div>
+        <div style="position:absolute;bottom:1.25rem;left:1.25rem;">
+          <span style="display:inline-block;background:var(--red);color:#fff;font-size:0.65rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;padding:0.25rem 0.65rem;margin-bottom:0.45rem;">Drinks</span>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#fff;letter-spacing:0.04em;margin:0;">Loaded Milkshakes</h3>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ ABOUT ══════════════════ -->
+<section id="about" style="background:var(--warm-dark);overflow:hidden;position:relative;">
+  <div id="about-grid" style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:600px;">
+
+    <!-- Image side -->
+    <div id="about-img" style="position:relative;overflow:hidden;min-height:500px;">
+      <img src="Food/FB_IMG_1779442583158.jpg"
+           alt="Country Grill Cafe interior — warm and welcoming"
+           style="width:100%;height:100%;object-fit:cover;object-position:center;" />
+      <div style="position:absolute;inset:0;background:linear-gradient(to right, rgba(42,26,16,0.3) 0%, transparent 60%);"></div>
+    </div>
+
+    <!-- Text side -->
+    <div id="about-text" style="padding:5rem 4rem 5rem 4.5rem;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;">
+      <div class="rv section-label" style="color:var(--red);">Our Story</div>
+
+      <h2 class="rv rv-d1"
+          style="font-family:'Bebas Neue',sans-serif;
+                 font-size:clamp(2.5rem,4vw,3.75rem);
+                 letter-spacing:0.02em;
+                 color:#fff;
+                 line-height:0.95;
+                 margin:0 0 1.75rem;">
+        A Proper Local Café<br /><span style="color:var(--amber);">Done Right</span>
+      </h2>
+
+      <p class="rv rv-d2"
+         style="color:rgba(255,255,255,0.7);
+                font-size:1.05rem;
+                line-height:1.8;
+                margin:0 0 1.25rem;">
+        Country Grill Cafe is a much-loved local café in the heart of Tonyrefail, South Wales. We're proud to serve freshly cooked food every day — from hearty full breakfasts to loaded burgers and indulgent homemade desserts.
+      </p>
+
+      <p class="rv rv-d3"
+         style="color:rgba(255,255,255,0.7);
+                font-size:1.05rem;
+                line-height:1.8;
+                margin:0 0 2.5rem;">
+        We believe good food should be generous, freshly made, and enjoyed in great company. It's why our regulars keep coming back — and why new visitors quickly become regulars.
+      </p>
+
+      <!-- Feature pills -->
+      <div class="rv rv-d4" style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);padding:0.45rem 1.1rem;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;">Freshly Cooked</span>
+        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);padding:0.45rem 1.1rem;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;">Generous Portions</span>
+        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);padding:0.45rem 1.1rem;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;">Family Friendly</span>
+        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);padding:0.45rem 1.1rem;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;">Local Favourite</span>
+        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);padding:0.45rem 1.1rem;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;">Great Value</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ REVIEWS ══════════════════ -->
+<section id="reviews" style="background:var(--sand);padding:7rem 0;position:relative;overflow:hidden;">
+  <!-- Background texture -->
+  <div style="position:absolute;inset:0;opacity:0.04;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22/%3E%3C/filter%3E%3Crect width=%22400%22 height=%22400%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');background-size:200px;"></div>
+
+  <div class="section-wrap" style="max-width:1400px;margin:0 auto;padding:0 3rem;position:relative;z-index:1;">
+    <div class="rv" style="text-align:center;margin-bottom:4rem;">
+      <div class="section-label" style="justify-content:center;margin-bottom:0.75rem;">Customer Reviews</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);letter-spacing:0.02em;color:var(--charcoal);margin:0 0 0.75rem;">
+        What Our Customers Say
+      </h2>
+      <div class="ornament"></div>
+    </div>
+
+    <div id="reviews-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;">
+
+      <div class="review-card rv rv-d1">
+        <div class="stars">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--charcoal);line-height:1.75;margin:1rem 0 1.25rem;">
+          "Best breakfast around — absolutely massive portions and everything cooked to perfection. The staff are so friendly, it really feels like a proper local café."
+        </p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.875rem;">S</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--charcoal);">Sarah M.</div>
+            <div style="font-size:0.78rem;color:var(--mid);font-weight:500;">Tonyrefail</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card rv rv-d2">
+        <div class="stars">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--charcoal);line-height:1.75;margin:1rem 0 1.25rem;">
+          "We come here every weekend. The food is always fresh, always hot, and always delicious. Great value for money — you won't leave hungry, I promise!"
+        </p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.875rem;">D</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--charcoal);">David T.</div>
+            <div style="font-size:0.78rem;color:var(--mid);font-weight:500;">Rhondda</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card rv rv-d3">
+        <div class="stars">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--charcoal);line-height:1.75;margin:1rem 0 1.25rem;">
+          "Lovely atmosphere, friendly team and the food is honestly homemade quality. The loaded milkshakes are incredible. Highly recommend to everyone!"
+        </p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--charcoal);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.875rem;">L</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--charcoal);">Laura H.</div>
+            <div style="font-size:0.78rem;color:var(--mid);font-weight:500;">Pontypridd</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ MENU PREVIEW ═══════════ -->
+<section id="menu" class="grain" style="background:var(--charcoal);padding:7rem 0;position:relative;overflow:hidden;">
+  <!-- Subtle red radial glow -->
+  <div style="position:absolute;top:-20%;left:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle, rgba(196,30,58,0.12) 0%, transparent 70%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:-20%;right:-10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle, rgba(200,115,42,0.08) 0%, transparent 70%);pointer-events:none;"></div>
+
+  <div class="section-wrap" style="max-width:1400px;margin:0 auto;padding:0 3rem;position:relative;z-index:1;">
+    <div class="rv" style="text-align:center;margin-bottom:4rem;">
+      <div class="section-label" style="justify-content:center;color:var(--red);margin-bottom:0.75rem;">What We Serve</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);letter-spacing:0.02em;color:#fff;margin:0 0 1rem;">
+        Something For Everyone
+      </h2>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;color:rgba(255,255,255,0.55);max-width:440px;margin:0 auto;">
+        From classic full breakfasts to indulgent desserts — our menu has it all.
+      </p>
+    </div>
+
+    <div id="menu-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;">
+
+      <!-- Breakfasts -->
+      <div class="menu-card rv rv-d1" style="border-radius:4px;">
+        <div style="font-size:2.25rem;margin-bottom:1.25rem;">🍳</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.75rem;color:#fff;letter-spacing:0.04em;margin:0 0 0.75rem;line-height:1.1;">Breakfasts</h3>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.65;margin:0 0 1.5rem;">Full cooked breakfasts, eggs any way, bacon butties, and all the extras.</p>
+        <ul style="color:rgba(255,255,255,0.45);font-size:0.83rem;line-height:1.9;padding:0;margin:0;list-style:none;">
+          <li>— Full Country Grill</li>
+          <li>— Eggs &amp; Toast</li>
+          <li>— Bacon Bap</li>
+          <li>— Veggie Breakfast</li>
+        </ul>
+      </div>
+
+      <!-- Burgers -->
+      <div class="menu-card rv rv-d2" style="border-radius:4px;">
+        <div style="font-size:2.25rem;margin-bottom:1.25rem;">🍔</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.75rem;color:#fff;letter-spacing:0.04em;margin:0 0 0.75rem;line-height:1.1;">Burgers</h3>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.65;margin:0 0 1.5rem;">Loaded burgers freshly made — from classic beef to crispy chicken.</p>
+        <ul style="color:rgba(255,255,255,0.45);font-size:0.83rem;line-height:1.9;padding:0;margin:0;list-style:none;">
+          <li>— Classic Beef Burger</li>
+          <li>— Crispy Chicken</li>
+          <li>— Double Stack</li>
+          <li>— Loaded Fries</li>
+        </ul>
+      </div>
+
+      <!-- Lunches -->
+      <div class="menu-card rv rv-d3" style="border-radius:4px;">
+        <div style="font-size:2.25rem;margin-bottom:1.25rem;">🥗</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.75rem;color:#fff;letter-spacing:0.04em;margin:0 0 0.75rem;line-height:1.1;">Lunches</h3>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.65;margin:0 0 1.5rem;">Homestyle lunches with comfort food classics and daily specials.</p>
+        <ul style="color:rgba(255,255,255,0.45);font-size:0.83rem;line-height:1.9;padding:0;margin:0;list-style:none;">
+          <li>— Jacket Potatoes</li>
+          <li>— Toasted Sandwiches</li>
+          <li>— Hot Dogs</li>
+          <li>— Daily Specials</li>
+        </ul>
+      </div>
+
+      <!-- Desserts -->
+      <div class="menu-card rv rv-d4" style="border-radius:4px;">
+        <div style="font-size:2.25rem;margin-bottom:1.25rem;">🍪</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.75rem;color:#fff;letter-spacing:0.04em;margin:0 0 0.75rem;line-height:1.1;">Desserts</h3>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.65;margin:0 0 1.5rem;">Indulgent homemade-style desserts you won't want to leave without.</p>
+        <ul style="color:rgba(255,255,255,0.45);font-size:0.83rem;line-height:1.9;padding:0;margin:0;list-style:none;">
+          <li>— Cookie Dough Skillet</li>
+          <li>— Loaded Donuts</li>
+          <li>— Ice Cream Sundaes</li>
+          <li>— Waffles</li>
+        </ul>
+      </div>
+
+      <!-- Drinks -->
+      <div id="menu-last" class="menu-card rv rv-d5" style="border-radius:4px;">
+        <div style="font-size:2.25rem;margin-bottom:1.25rem;">🥤</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.75rem;color:#fff;letter-spacing:0.04em;margin:0 0 0.75rem;line-height:1.1;">Drinks</h3>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.65;margin:0 0 1.5rem;">Hot drinks, soft drinks, and our famous loaded milkshakes.</p>
+        <ul style="color:rgba(255,255,255,0.45);font-size:0.83rem;line-height:1.9;padding:0;margin:0;list-style:none;">
+          <li>— Loaded Milkshakes</li>
+          <li>— Tea &amp; Coffee</li>
+          <li>— Soft Drinks</li>
+          <li>— Smoothies</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="rv rv-d3" style="text-align:center;margin-top:3.5rem;">
+      <p style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:1.5rem;font-style:italic;">Menu subject to availability. Ask in-store for today's specials.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ LOCATION & HOURS ════════ -->
+<section id="visit" style="background:var(--cream);padding:7rem 0;">
+  <div class="section-wrap" style="max-width:1400px;margin:0 auto;padding:0 3rem;">
+    <div class="rv" style="text-align:center;margin-bottom:4rem;">
+      <div class="section-label" style="justify-content:center;margin-bottom:0.75rem;">Come & See Us</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);letter-spacing:0.02em;color:var(--charcoal);margin:0;">
+        Find Us in Tonyrefail
+      </h2>
+    </div>
+
+    <div id="location-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;">
+
+      <!-- Map -->
+      <div class="rv rv-d1" style="border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(44,26,16,0.12),0 16px 40px rgba(44,26,16,0.16);">
+        <iframe
+          class="map-frame"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-3.4662%2C51.5798%2C-3.4060%2C51.5998&amp;layer=mapnik&amp;marker=51.5898%2C-3.4360"
+          title="Country Grill Cafe location in Tonyrefail"
+          loading="lazy"
+          style="width:100%;height:420px;border:0;display:block;">
+        </iframe>
+      </div>
+
+      <!-- Info -->
+      <div class="rv rv-d2" style="display:flex;flex-direction:column;gap:2.5rem;">
+
+        <!-- Address -->
+        <div style="background:var(--warm-dark);border-radius:4px;padding:2rem 2.25rem;
+                    box-shadow:0 2px 8px rgba(44,26,16,0.12),0 8px 24px rgba(44,26,16,0.14);">
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--red);letter-spacing:0.06em;margin:0 0 1rem;">Location</h3>
+          <p style="color:rgba(255,255,255,0.8);font-size:1rem;line-height:1.8;margin:0;">
+            Country Grill Cafe<br />
+            Tonyrefail<br />
+            Rhondda Cynon Taf<br />
+            South Wales
+          </p>
+          <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.1);">
+            <a href="https://www.facebook.com/CountryGrillCafe" target="_blank" rel="noopener noreferrer"
+               style="color:var(--amber);font-weight:700;font-size:0.9rem;text-decoration:none;letter-spacing:0.04em;
+                      transition:color 0.2s;"
+               onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--amber)'">
+              🔗 Find us on Facebook
+            </a>
+          </div>
+        </div>
+
+        <!-- Opening hours -->
+        <div style="background:var(--warm-dark);border-radius:4px;padding:2rem 2.25rem;
+                    box-shadow:0 2px 8px rgba(44,26,16,0.12),0 8px 24px rgba(44,26,16,0.14);">
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--red);letter-spacing:0.06em;margin:0 0 1.25rem;">Opening Hours</h3>
+          <div>
+            <div class="hours-row">
+              <span class="hours-day">Monday – Friday</span>
+              <span class="hours-time">8:00am – 4:00pm</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Saturday</span>
+              <span class="hours-time">8:00am – 4:00pm</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Sunday</span>
+              <span class="hours-time">8:30am – 3:00pm</span>
+            </div>
+          </div>
+          <p style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin:1.25rem 0 0;font-style:italic;">
+            Hours may vary on bank holidays. Check our Facebook page for updates.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ SOCIAL CTA ════════════ -->
+<section style="background:var(--red);padding:6rem 0;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);pointer-events:none;"></div>
+  <div style="position:absolute;top:-50px;right:-50px;width:300px;height:300px;border-radius:50%;border:2px solid rgba(255,255,255,0.08);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;border-radius:50%;border:2px solid rgba(255,255,255,0.05);pointer-events:none;"></div>
+
+  <div style="max-width:900px;margin:0 auto;padding:0 3rem;text-align:center;position:relative;z-index:1;">
+    <div class="rv" style="font-size:3rem;margin-bottom:1rem;">📲</div>
+    <h2 class="rv rv-d1"
+        style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);
+               letter-spacing:0.02em;color:#fff;margin:0 0 1.25rem;line-height:1.05;">
+      Follow Us on Facebook
+    </h2>
+    <p class="rv rv-d2"
+       style="font-family:'Playfair Display',serif;font-style:italic;
+              font-size:1.15rem;color:rgba(255,255,255,0.8);
+              line-height:1.7;margin:0 0 2.5rem;max-width:520px;margin-left:auto;margin-right:auto;">
+      Stay up to date with our daily specials, new menu additions, and all the latest from Country Grill Cafe.
+    </p>
+    <a href="https://www.facebook.com/CountryGrillCafe"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="rv rv-d3"
+       style="display:inline-flex;align-items:center;gap:0.75rem;
+              background:#fff;color:var(--red);
+              font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;
+              letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;
+              padding:1rem 2.5rem;
+              transition:background 0.2s,transform 0.12s,box-shadow 0.2s;
+              box-shadow:0 4px 16px rgba(0,0,0,0.2);"
+       onmouseover="this.style.background='#f0f0f0';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 32px rgba(0,0,0,0.25)'"
+       onmouseout="this.style.background='#fff';this.style.transform='none';this.style.boxShadow='0 4px 16px rgba(0,0,0,0.2)'"
+       onmousedown="this.style.transform='scale(0.97)'"
+       onmouseup="this.style.transform='translateY(-3px)'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+      </svg>
+      Follow on Facebook
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VISIT CTA ══════════════ -->
+<section style="background:var(--warm-dark);padding:7rem 0;position:relative;overflow:hidden;">
+  <!-- Large food photo background -->
+  <div style="position:absolute;inset:0;opacity:0.15;">
+    <img src="Food/FB_IMG_1779442588781.jpg" alt=""
+         style="width:100%;height:100%;object-fit:cover;object-position:center;" aria-hidden="true"/>
+  </div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%, rgba(42,26,16,0.3), rgba(42,26,16,0.95));"></div>
+
+  <div style="max-width:900px;margin:0 auto;padding:0 3rem;text-align:center;position:relative;z-index:1;">
+    <div class="rv section-label" style="color:var(--amber);justify-content:center;margin-bottom:0.75rem;">Come Visit Us</div>
+    <h2 class="rv rv-d1"
+        style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5.5vw,5rem);
+               letter-spacing:0.02em;color:#fff;margin:0 0 1.5rem;line-height:0.95;">
+      Come and Enjoy One of<br /><span style="color:var(--amber);">Tonyrefail's Favourite</span><br />Local Cafés
+    </h2>
+    <p class="rv rv-d2"
+       style="font-size:1.1rem;color:rgba(255,255,255,0.65);
+              line-height:1.8;margin:0 auto 2.75rem;max-width:520px;">
+      Whether it's a hearty breakfast to start your day or a delicious lunch to share with family — we're here, freshly cooked and ready for you.
+    </p>
+    <div id="cta-btns" class="rv rv-d3" style="display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;">
+      <a href="#visit" class="btn-red">Find Us</a>
+      <a href="https://www.facebook.com/CountryGrillCafe"
+         target="_blank" rel="noopener noreferrer"
+         class="btn-outline" style="border-color:rgba(200,115,42,0.6);color:var(--amber);"
+         onmouseover="this.style.borderColor='var(--amber)';this.style.background='rgba(200,115,42,0.1)'"
+         onmouseout="this.style.borderColor='rgba(200,115,42,0.6)';this.style.background='transparent'">
+        View Our Facebook
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FOOTER ════════════════ -->
+<footer style="background:var(--charcoal);padding:4rem 0 2.5rem;border-top:1px solid rgba(255,255,255,0.06);">
+  <div id="footer-inner" style="max-width:1400px;margin:0 auto;padding:0 3rem;">
+
+    <div id="footer-grid" style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.08);">
+
+      <!-- Brand -->
+      <div>
+        <img src="brand_assets/FB_IMG_1779442531140.jpg"
+             alt="Country Grill Cafe"
+             style="height:64px;width:auto;object-fit:contain;filter:brightness(1.1);margin-bottom:1.25rem;" />
+        <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.75;max-width:300px;margin:0 0 1.25rem;">
+          A beloved local café in the heart of Tonyrefail, South Wales. Freshly cooked food, generous portions, and always a warm welcome.
+        </p>
+        <a href="https://www.facebook.com/CountryGrillCafe"
+           target="_blank" rel="noopener noreferrer"
+           style="display:inline-flex;align-items:center;gap:0.5rem;
+                  color:rgba(255,255,255,0.5);font-size:0.875rem;font-weight:600;
+                  text-decoration:none;transition:color 0.2s;"
+           onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Facebook
+        </a>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#fff;letter-spacing:0.1em;margin:0 0 1.25rem;">Quick Links</h4>
+        <nav style="display:flex;flex-direction:column;gap:0.65rem;">
+          <a href="#home"    style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Home</a>
+          <a href="#gallery" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Our Food</a>
+          <a href="#menu"    style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Menu</a>
+          <a href="#about"   style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">About</a>
+          <a href="#visit"   style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Find Us</a>
+        </nav>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#fff;letter-spacing:0.1em;margin:0 0 1.25rem;">Visit Us</h4>
+        <address style="font-style:normal;color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.9;">
+          Country Grill Cafe<br />
+          Tonyrefail<br />
+          Rhondda Cynon Taf<br />
+          South Wales<br />
+          <br />
+          <span style="color:rgba(255,255,255,0.35);font-size:0.8rem;">Mon–Fri: 8am–4pm</span><br />
+          <span style="color:rgba(255,255,255,0.35);font-size:0.8rem;">Sat: 8am–4pm</span><br />
+          <span style="color:rgba(255,255,255,0.35);font-size:0.8rem;">Sun: 8:30am–3pm</span>
+        </address>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <p style="color:rgba(255,255,255,0.25);font-size:0.8rem;margin:0;">
+        &copy; 2025 Country Grill Cafe, Tonyrefail. All rights reserved.
+      </p>
+      <p style="color:rgba(255,255,255,0.2);font-size:0.78rem;margin:0;">
+        Tonyrefail's Favourite Local Café
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════ SCRIPTS ════════════════ -->
+<script>
+  // ── Mobile nav ──
+  const openBtn  = document.getElementById('open-nav');
+  const closeBtn = document.getElementById('close-nav');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  function showMobileNav() {
+    mobileNav.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function hideMobileNav() {
+    mobileNav.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', showMobileNav);
+  closeBtn.addEventListener('click', hideMobileNav);
+
+  mobileNav.querySelectorAll('[data-close]').forEach(link => {
+    link.addEventListener('click', hideMobileNav);
+  });
+
+  // ── Show hamburger on mobile ──
+  function checkNav() {
+    openBtn.style.display = window.innerWidth < 768 ? 'block' : 'none';
+  }
+  checkNav();
+  window.addEventListener('resize', checkNav);
+
+  // ── Sticky nav ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
